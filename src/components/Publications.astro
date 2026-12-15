@@ -1,0 +1,48 @@
+---
+const items = [
+  {
+    kind: 'Paper',
+    title: 'ATLAS, an automated framework for agent output quality',
+    venue: 'Accepted at AMLC 2026 (Gen-AI Autonomous Agents Workshop)',
+  },
+  {
+    kind: 'Blog post',
+    title: 'High-throughput enterprise-scale document migration on AWS',
+    href: 'https://aws.amazon.com/blogs/migration-and-modernization/high-throughput-enterprise-scale-document-migration-on-aws/',
+    venue: 'AWS Migration & Modernization Blog, 2026',
+  },
+  {
+    kind: 'Blog post',
+    title: 'Building ambient agents with Amazon Bedrock AgentCore',
+    href: 'https://aws.amazon.com/blogs/machine-learning/building-ambient-agents-with-amazon-bedrock-agentcore-from-event-driven-signals-to-human-in-the-loop-workflows/',
+    venue: 'AWS Machine Learning Blog, 2026',
+  },
+  {
+    kind: 'Speaking',
+    title: 're:Invent 2023–2025, LATAM Agentic AI Tour 2026 (4 countries), APJC Agentic AI Tour 2026 (6 countries)',
+  },
+];
+---
+
+<section class="border-t border-border pt-10">
+  <h2 class="text-text-primary font-semibold text-xl uppercase tracking-wide mb-6">
+    Publications &amp; Speaking
+  </h2>
+  <ul class="space-y-4">
+    {items.map(item => (
+      <li class="flex flex-col sm:flex-row sm:gap-4">
+        <span class="font-mono text-text-secondary text-xs uppercase tracking-wide sm:w-24 shrink-0 sm:pt-0.5">{item.kind}</span>
+        <div>
+          {item.href ? (
+            <a href={item.href} target="_blank" rel="noopener noreferrer" class="font-semibold text-text-primary hover:text-accent transition-colors">
+              {item.title} &nearr;
+            </a>
+          ) : (
+            <span class="font-semibold text-text-primary">{item.title}</span>
+          )}
+          {item.venue && <p class="text-text-secondary text-sm mt-0.5">{item.venue}</p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
