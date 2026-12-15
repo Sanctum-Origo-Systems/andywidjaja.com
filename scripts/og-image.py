@@ -23,6 +23,8 @@ FONTS = ROOT / "node_modules/@fontsource"
 PNG_OUT = ROOT / "public/og-image.png"
 
 WIDTH, HEIGHT = 1200, 630
+# Matches the LinkedIn title and the hero in src/pages/index.astro word for word.
+ROLE = "AI Architect, Applied AI | Forward Deployed Engineering"
 # Dark theme tokens from src/styles/global.css
 BG = "#0d1117"
 SURFACE = "#161b22"
@@ -83,9 +85,10 @@ def build_svg() -> str:
             f'<rect x="48" y="48" width="{WIDTH - 96}" height="{HEIGHT - 96}" rx="16" '
             f'fill="{SURFACE}" stroke="{BORDER}" stroke-width="2"/>',
             f'<rect x="48" y="48" width="8" height="{HEIGHT - 96}" rx="4" fill="{ACCENT}"/>',
-            text(INTER_600, "Andy Widjaja", left, 210, 84, TEXT),
-            text(INTER_400, "I build AI systems that improve", left, 310, 48, TEXT),
-            text(INTER_400, "themselves under human oversight.", left, 374, 48, TEXT),
+            text(INTER_600, "Andy Widjaja", left, 190, 84, TEXT),
+            text(INTER_400, ROLE, left, 246, 32, ACCENT),
+            text(INTER_400, "I build AI systems that improve", left, 350, 44, TEXT),
+            text(INTER_400, "themselves under human oversight.", left, 410, 44, TEXT),
             *prompt_parts,
             text(MONO, url, WIDTH - 96 - width(MONO, url, url_size), 532, url_size, ACCENT),
             "</svg>",

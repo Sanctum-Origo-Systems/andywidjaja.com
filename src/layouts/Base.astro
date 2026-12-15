@@ -15,7 +15,8 @@ const {
 const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
 const canonical = new URL(path, Astro.site).href;
 const ogImage = new URL('/og-image.png', Astro.site).href;
-const ogImageAlt = 'Andy Widjaja: I build AI systems that improve themselves under human oversight.';
+const ogImageAlt =
+  'Andy Widjaja, AI Architect, Applied AI | Forward Deployed Engineering: I build AI systems that improve themselves under human oversight.';
 ---
 
 <html lang="en" class="dark">
