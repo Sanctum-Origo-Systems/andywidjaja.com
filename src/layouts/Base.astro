@@ -2,9 +2,21 @@
 interface Props {
   title: string;
   description?: string;
+  type?: 'website' | 'article';
 }
 
-const { title, description = "I build AI systems that improve themselves under human oversight." } = Astro.props;
+const {
+  title,
+  description = "I build AI systems that improve themselves under human oversight.",
+  type = 'website',
+} = Astro.props;
+
+// The site links pages without a trailing slash (/blog, /patina), so the canonical URL does too.
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL('/og-image.png', Astro.site).href;
+const ogImageAlt =
+  'Andy Widjaja, AI Architect, Applied AI | Forward Deployed Engineering: I build AI systems that improve themselves under human oversight.';
 ---
 
 <html lang="en" class="dark">
@@ -23,6 +35,21 @@ const { title, description = "I build AI systems that improve themselves under h
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Andy Widjaja" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml" />
     <title>{title}</title>
   </head>
